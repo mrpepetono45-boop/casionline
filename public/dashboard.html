@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - CasOnline</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="dashboard-body">
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-left">
+        <span class="nav-brand">
+          <svg class="nav-brand-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <rect x="2" y="2" width="16" height="16" rx="3" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M6 10h8M10 6v8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          CasOnline
+        </span>
+      </div>
+      <div class="nav-right">
+        <div class="nav-user-profile">
+          <div class="nav-avatar" id="userAvatar">
+            <span id="userInitials">U</span>
+          </div>
+          <div class="nav-user-info">
+            <span id="userName" class="nav-user-name"></span>
+            <span class="nav-user-role">Miembro</span>
+          </div>
+        </div>
+        <button id="logoutBtn" class="btn btn-ghost btn-sm" title="Cerrar Sesión">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/>
+            <polyline points="16 17 21 12 16 7"/>
+            <line x1="21" y1="12" x2="9" y2="12"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="dashboard-layout">
+    <div class="dashboard-grid">
+      <!-- ========== LEFT COLUMN: USER CARD ========== -->
+      <aside class="dashboard-side">
+        <section class="user-card">
+          <div class="user-card-bg"></div>
+
+          <div class="user-card-header">
+            <div class="user-avatar">
+              <span id="userInitialsLarge">U</span>
+            </div>
+            <div class="user-meta">
+              <h2 id="userDisplayName" class="user-name-lg">Usuario</h2>
+              <span id="userEmail" class="user-email"></span>
+            </div>
+          </div>
+
+          <div class="user-balance">
+            <span class="balance-label">Saldo disponible</span>
+            <div class="balance-amount">$ 0.00</div>
+          </div>
+
+          <div class="user-actions">
+            <button class="btn btn-primary btn-full" id="depositBtn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="5" x2="12" y2="19"/>
+                <line x1="5" y1="12" x2="19" y2="12"/>
+              </svg>
+              Depositar
+            </button>
+            <button class="btn btn-outline btn-full">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"/>
+              </svg>
+              Retirar
+            </button>
+          </div>
+
+          <div class="user-stats">
+            <div class="stat-item">
+              <span class="stat-value">0</span>
+              <span class="stat-label">Partidas</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+              <span class="stat-value">0</span>
+              <span class="stat-label">Ganadas</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+              <span class="stat-value">0%</span>
+              <span class="stat-label">Victorias</span>
+            </div>
+          </div>
+
+          <div class="user-history">
+            <div class="history-header">
+              <h3>Historial reciente</h3>
+              <a href="#" class="history-link">Ver todo</a>
+            </div>
+            <div class="history-empty">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12 6 12 12 16 14"/>
+              </svg>
+              <p>Aún no tienes partidas</p>
+            </div>
+          </div>
+        </section>
+      </aside>
+
+      <!-- ========== RIGHT COLUMN: GAMES ========== -->
+      <section class="dashboard-main">
+        <div class="games-header">
+          <div>
+            <h2 class="games-title">Juegos disponibles</h2>
+            <p class="games-subtitle">Elige tu próxima partida</p>
+          </div>
+          <div class="games-filter">
+            <span class="filter-label">Todos los juegos</span>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="games-grid">
+          <article class="game-card" style="--game-gradient: linear-gradient(145deg, #0D1C18 0%, #122A22 40%, #1E4A39 100%);">
+            <div class="game-card-bg"></div>
+            <div class="game-card-overlay"></div>
+            <div class="game-card-content">
+              <div class="game-card-icon">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
+                </svg>
+              </div>
+              <h3 class="game-card-title">Shadows of the Shogun</h3>
+              <p class="game-card-desc">Domina el arte de la estrategia en un tablero de guerra feudal.</p>
+              <div class="game-card-footer">
+                <span class="badge badge-primary">Disponible</span>
+                <span class="game-card-play">
+                  Jugar
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="5 3 19 12 5 21 5 3"/>
+                  </svg>
+                </span>
+              </div>
+            </div>
+          </article>
+
+          <article class="game-card" style="--game-gradient: linear-gradient(145deg, #0D1C18 0%, #122A22 40%, #2A1E3E 100%);">
+            <div class="game-card-bg"></div>
+            <div class="game-card-overlay"></div>
+            <div class="game-card-content">
+              <div class="game-card-icon">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/>
+                </svg>
+              </div>
+              <h3 class="game-card-title">Path of the Ronin</h3>
+              <p class="game-card-desc">Forja tu destino en un viaje de honor y superación.</p>
+              <div class="game-card-footer">
+                <span class="badge badge-primary">Disponible</span>
+                <span class="game-card-play">
+                  Jugar
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="5 3 19 12 5 21 5 3"/>
+                  </svg>
+                </span>
+              </div>
+            </div>
+          </article>
+
+          <article class="game-card" style="--game-gradient: linear-gradient(145deg, #0D1C18 0%, #1A1A0E 40%, #3A2A1E 100%);">
+            <div class="game-card-bg"></div>
+            <div class="game-card-overlay"></div>
+            <div class="game-card-content">
+              <div class="game-card-icon">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                </svg>
+              </div>
+              <h3 class="game-card-title">Temple of Fortune</h3>
+              <p class="game-card-desc">La suerte sonríe a los audaces en el templo de los dioses.</p>
+              <div class="game-card-footer">
+                <span class="badge badge-primary">Disponible</span>
+                <span class="game-card-play">
+                  Jugar
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="5 3 19 12 5 21 5 3"/>
+                  </svg>
+                </span>
+              </div>
+            </div>
+          </article>
+
+          <article class="game-card" style="--game-gradient: linear-gradient(145deg, #0D1C18 0%, #122A22 40%, #1E2A3E 100%);">
+            <div class="game-card-bg"></div>
+            <div class="game-card-overlay"></div>
+            <div class="game-card-content">
+              <div class="game-card-icon">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                </svg>
+              </div>
+              <h3 class="game-card-title">Blade's Edge</h3>
+              <p class="game-card-desc">Reflejos de acero en duelos donde cada instante cuenta.</p>
+              <div class="game-card-footer">
+                <span class="badge badge-primary">Disponible</span>
+                <span class="game-card-play">
+                  Jugar
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="5 3 19 12 5 21 5 3"/>
+                  </svg>
+                </span>
+              </div>
+            </div>
+          </article>
+
+          <article class="game-card" style="--game-gradient: linear-gradient(145deg, #0D1C18 0%, #1A122A 40%, #2A1E3E 100%);">
+            <div class="game-card-bg"></div>
+            <div class="game-card-overlay"></div>
+            <div class="game-card-content">
+              <div class="game-card-icon">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/>
+                </svg>
+              </div>
+              <h3 class="game-card-title">Silk Road</h3>
+              <p class="game-card-desc">Comercio y estrategia en la ruta más legendaria de Oriente.</p>
+              <div class="game-card-footer">
+                <span class="badge badge-neutral">Próximamente</span>
+                <span class="game-card-play disabled">
+                  Jugar
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="5 3 19 12 5 21 5 3"/>
+                  </svg>
+                </span>
+              </div>
+            </div>
+          </article>
+
+          <article class="game-card" style="--game-gradient: linear-gradient(145deg, #0D1C18 0%, #122A22 40%, #0E2A1E 100%);">
+            <div class="game-card-bg"></div>
+            <div class="game-card-overlay"></div>
+            <div class="game-card-content">
+              <div class="game-card-icon">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/>
+                </svg>
+              </div>
+              <h3 class="game-card-title">Moonlit Castle</h3>
+              <p class="game-card-desc">Resuelve los misterios del castillo bajo la luz de la luna.</p>
+              <div class="game-card-footer">
+                <span class="badge badge-neutral">Próximamente</span>
+                <span class="game-card-play disabled">
+                  Jugar
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="5 3 19 12 5 21 5 3"/>
+                  </svg>
+                </span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ========== DEPOSIT MODAL ========== -->
+  <div class="modal-overlay" id="depositModal">
+    <div class="modal-panel">
+      <div class="modal-panel-header">
+        <div class="modal-panel-header-text">
+          <h2>Depositar saldo</h2>
+          <p>Transferí tu saldo desde cualquier banco usando estos datos.</p>
+        </div>
+        <button class="modal-panel-close" id="closeDepositModal" aria-label="Cerrar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-panel-body">
+        <div class="deposit-field">
+          <label>CBU</label>
+          <div class="deposit-field-row">
+            <input type="text" class="form-input" value="0000003100058947235819" id="cbuField" readonly>
+            <button class="deposit-copy-btn" data-copy="cbuField">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
+              </svg>
+              Copiar
+            </button>
+          </div>
+        </div>
+
+        <div class="deposit-field">
+          <label>Alias</label>
+          <div class="deposit-field-row">
+            <input type="text" class="form-input" value="casionline.depositos.mp" id="aliasField" readonly>
+            <button class="deposit-copy-btn" data-copy="aliasField">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
+              </svg>
+              Copiar
+            </button>
+          </div>
+        </div>
+
+        <div class="deposit-info">
+          <div class="deposit-info-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>
+            </svg>
+          </div>
+          <div class="deposit-info-content">
+            <span class="deposit-info-title">Tiempo de acreditación</span>
+            <p class="deposit-info-text">Los depósitos se acreditan de forma inmediata en la mayoría de los casos. En transferencias interbancarias el plazo máximo es de 24 horas hábiles.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-panel-footer">
+        <button class="btn btn-secondary" id="cancelDeposit">Cancelar</button>
+        <button class="btn btn-primary" id="copyAllBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
+          </svg>
+          Copiar todos los datos
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== TOAST CONTAINER ========== -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="js/auth.js"></script>
+  <script src="js/modals.js"></script>
+</body>
+</html>
